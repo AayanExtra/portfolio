@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayan | Build, Write, Learn</title>
+<meta name="description" content="Aayan's portfolio: things I build, write and learn.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--text:#eef0ff;--muted:#a3a8cc;--accent:#9d8cff;--line:rgba(255,255,255,.12);--glass:rgba(12,12,34,.5)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#04040c;color:var(--text);font:300 17px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+  canvas{position:fixed;inset:0;z-index:0;display:block}
+  main{touch-action:pan-y pinch-zoom}
+  #home{position:relative;-webkit-user-select:none;user-select:none}
+  #home::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 22% 55%,rgba(3,3,12,.86),transparent 75%)}
+  #home .zoom{position:relative}
+  h1,h2,h3,.sub,.tag{text-shadow:0 0 14px rgba(3,3,12,.95),0 0 4px rgba(3,3,12,.8)}
+  .word{text-shadow:none}
+  section:not(#home) .zoom{position:relative;isolation:isolate}
+  section:not(#home) .zoom::before{content:"";position:absolute;inset:-60px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,3,12,.7),transparent)}
+  .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .credit{margin-top:60px;font-size:12px;color:var(--muted);opacity:.7}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1}
+  nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;
+      border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(12px);white-space:nowrap}
+  nav a{padding:6px 14px;border-radius:99px;font-size:14px;color:var(--muted);transition:.25s}
+  nav a.on,nav a:hover{background:rgba(157,140,255,.2);color:#fff}
+  main{position:relative;z-index:1}
+  section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 8vw 60px}
+  .zoom{width:100%;max-width:1100px;margin:0 auto;will-change:transform,opacity}
+  h1{font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:-.03em}
+  h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+  .word{background:linear-gradient(90deg,#b7a6ff,#6fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:520px;margin:18px 0 28px}
+  .btn{display:inline-block;padding:12px 24px;border-radius:99px;border:1px solid var(--line);margin:0 8px 8px 0;font-weight:500;transition:.25s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .btn.main{background:#fff;color:#0a0a18}
+  .card{border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(10px);padding:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}
+  .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .center{text-align:center}.center .sub{margin-inline:auto}
+  #blog h3{font-size:1.6rem;margin-top:36px}
+  .empty{min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;border-style:dashed}
+  @media(max-width:700px){
+    nav a{padding:5px 9px;font-size:13px}
+    #home{align-items:flex-end;padding-bottom:10vh}
+    #home::before{background:linear-gradient(transparent 40%,rgba(3,3,12,.75) 68%)}
+    .hint{font-size:9px;bottom:12px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="home"><div class="zoom">
+    <p class="tag">Portfolio</p>
+    <h1>Hi, I'm Aayan.<br>I love to <span class="word" id="word">build.</span></h1>
+    <p class="sub">I love to build, write, and learn.</p>
+    <a class="btn main" href="#about">Explore my universe</a><a class="btn" href="#blog">Read blog</a>
+  </div><p class="hint">Move to steer &middot; drag to spin</p></section>
+
+  <section id="about"><div class="zoom">
+    <p class="tag">About</p>
+    <h2>A student with big questions.</h2>
+    <p class="sub">I'm in class 9 in Nepal, learning by making things and writing about them.</p>
+    <div class="card">
+      <p class="tag">Main highlight</p>
+      <h3>My first big project</h3>
+      <p class="sub" style="margin-bottom:0">Coming soon. The problem I chose, what I built, and what I learned.</p>
+    </div>
+  </div></section>
+
+  <section id="blog"><div class="zoom center">
+    <h2>Notes from quiet orbits</h2>
+    <p class="sub">Small thoughts from a curious mind, collected after dark.</p>
+    <h3>Cosmic Logs</h3>
+    <p class="sub">Signals sent while drifting through questions.</p>
+    <div class="grid">
+      <div class="card empty"><p class="tag">Log 01</p>Coming soon</div>
+      <div class="card empty"><p class="tag">Log 02</p>Coming soon</div>
+      <div class="card empty"><p class="tag">Log 03</p>Coming soon</div>
+    </div>
+  </div></section>
+
+  <section id="gallery"><div class="zoom">
+    <p class="tag">Gallery</p>
+    <h2>Moments from the journey.</h2>
+    <div class="grid">
+      <div class="card empty">Photo slot</div>
+      <div class="card empty">Photo slot</div>
+      <div class="card empty">Photo slot</div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="zoom center">
+    <p class="tag">Contact</p>
+    <h2>Send a signal.</h2>
+    <p class="sub">Have an idea or just want to say hello?</p>
+    <a class="btn main" href="mailto:youremail@example.com">Email me</a><a class="btn" href="https://github.com/">GitHub</a>
+    <p class="credit">Astronaut and shuttle 3D models: NASA 3D Resources. This is a personal site, not connected to NASA.</p>
+  </div></section>
+</main>
+
+<script src="models.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ============ 1. SETTINGS you can change ============ */
+const SETTINGS = {
+  starAmount: 1,      // 2 = twice as many stars, 0.5 = half
+  glow: 0.5,          // bloom strength
+  astronautSize: 1,   // 1.1 = 10% bigger
+  showShuttle: true
+};
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = innerWidth < 700;
+const DPR = Math.min(devicePixelRatio, phone ? 1.5 : 1.75);
+const rand = (a,b) => a + Math.random()*(b-a);
+const clamp = v => Math.min(1, Math.max(0, v));
+
+/* ============ 2. RENDERER, CAMERA, GLOW ============ */
+const renderer = new THREE.WebGLRenderer({ powerPreference:'high-performance' });
+renderer.setPixelRatio(DPR);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = !phone;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, .1, 300);
+camera.position.z = 9;
+scene.add(camera);
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1,1,{ type:THREE.HalfFloatType, samples:4 }));
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1,1), SETTINGS.glow, .45, 1.05);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ============ 3. SPACE LIGHT (what the gold visor reflects) ============ */
+function makeEnvironment(){
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(50,64,48), new THREE.ShaderMaterial({
+    side:THREE.BackSide,
+    vertexShader:`varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`
+      varying vec3 d;
+      void main(){
+        vec3 n=normalize(d), c=vec3(.008,.009,.025);
+        c+=vec3(.16,.06,.42)*pow(max(dot(n,normalize(vec3(.8,.3,.3))),0.),3.);
+        c+=vec3(.02,.18,.30)*pow(max(dot(n,normalize(vec3(-.9,.2,.3))),0.),4.);
+        float h=n.y+.28+.12*n.x*n.x;                               // planet horizon
+        float cloud=.5+.5*sin(n.x*4.+sin(n.z*3.)*2.+n.y*5.);
+        c=mix(c, vec3(.02,.09,.28)+cloud*cloud*.09, smoothstep(0.,-.06,h));
+        c+=vec3(.25,.60,1.4)*exp(-h*h*900.);                        // blue atmosphere
+        gl_FragColor=vec4(c,1.);
+      }`
+  })));
+  const light = (color, power, x,y,z, w,h) => {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(1,48), new THREE.MeshBasicMaterial({ color:new THREE.Color(color).multiplyScalar(power), side:2 }));
+    m.scale.set(w,h,1); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m);
+  };
+  light(0xfff0d8, 14, -13,13,15, 2.6,2.6);     // the sun
+  light(0x8a6cff, 3,   18,3,-6,  2.5,11);
+  light(0x6fd8ff, 1.4,-18,0,2,   1.5,8);
+  light(0xdfe6ff, .7,  10,9,18,  7,2.5);
+  return new THREE.PMREMGenerator(renderer).fromScene(env, .012).texture;
+}
+scene.environment = makeEnvironment();
+
+const sun = new THREE.DirectionalLight(0xfff3e4, 2.2);
+const rimViolet = new THREE.DirectionalLight(0x8b63ff, 3.0); rimViolet.position.set(7,2,-6);
+const rimBlue = new THREE.DirectionalLight(0x45c4ff, 1.8);   rimBlue.position.set(-7,-3,-4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera, { left:-3.5, right:3.5, top:3.5, bottom:-3.5, near:1, far:25 });
+sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+scene.add(sun, sun.target, rimViolet, rimBlue);
+
+/* ============ 4. NEBULA (liquid distortion lives here) ============ */
+const bgU = { uTime:{value:0}, uMouse:{value:new THREE.Vector2(.5,.5)}, uRes:{value:new THREE.Vector2(1,1)}, uBlog:{value:0} };
+const sky = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+  uniforms:bgU, depthWrite:false, depthTest:false,
+  vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,1.,1.); }`,
+  fragmentShader:`
+    varying vec2 vUv; uniform float uTime,uBlog; uniform vec2 uMouse,uRes;
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=.5; } return v; }
+    void main(){
+      vec2 asp=vec2(uRes.x/uRes.y,1.);
+      vec2 p=vUv*asp, d=p-uMouse*asp;
+      float near=exp(-dot(d,d)*14.);
+      p+=normalize(d+1e-5)*sin(length(d)*35.-uTime*3.)*near*.03*uBlog;       // ripple on blog
+      float t=uTime*.035;
+      vec2 q=vec2(fbm(p*1.8+t), fbm(p*1.8-t+5.2));
+      vec2 r=vec2(fbm(p*1.8+q*(2.+uBlog*2.)+t*2.), fbm(p*1.8+q*2.+9.1));
+      float f=fbm(p*1.8+r*2.);
+      vec3 col=mix(vec3(.018,.018,.050), vec3(.19,.08,.44), smoothstep(.3,.75,f));
+      col=mix(col, vec3(.02,.33,.52), smoothstep(.45,.85,r.x)*.75);
+      col+=vec3(.62,.20,.52)*pow(max(q.y-.42,0.),2.)*1.8;
+      float band=exp(-pow((vUv.y-.78+(vUv.x-.5)*.55)*3.2,2.));              // milky way glow
+      col+=vec3(.14,.13,.24)*band*fbm(p*7.+r*2.);
+      col*=.55+uBlog*.55+near*.2;
+      gl_FragColor=vec4(pow(col,vec3(2.2))*1.7,1.);
+    }`
+}));
+sky.frustumCulled=false; sky.renderOrder=-10; scene.add(sky);
+
+/* ============ 5. STARS, PIXEL DUST, SHOOTING STARS ============ */
+const starU = { uTime:{value:0}, uTravel:{value:0}, uDpr:{value:DPR}, uMouse:{value:new THREE.Vector2(9,9)}, uAspect:{value:1} };
+const COLORS = [[1,1,1],[1,1,1],[.65,.8,1],[.75,.65,1],[1,.85,.65],[.45,.95,1]];
+
+// kind: 0 = round star, 1 = bright star with light spikes, 2 = square pixel
+function starLayer(count, kind, sizeMin, sizeMax, power, place){
+  const pos=new Float32Array(count*3), col=new Float32Array(count*3), info=new Float32Array(count*2);
+  for(let i=0;i<count;i++){
+    pos.set(place(), i*3);
+    col.set(COLORS[Math.random()*COLORS.length|0].map(c=>c*power), i*3);
+    info.set([sizeMin + Math.pow(Math.random(),3)*(sizeMax-sizeMin), Math.random()*6.283], i*2);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  g.setAttribute('aColor', new THREE.BufferAttribute(col,3));
+  g.setAttribute('aInfo', new THREE.BufferAttribute(info,2));
+  const points=new THREE.Points(g, new THREE.ShaderMaterial({
+    uniforms:starU, defines:{ KIND:kind }, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`
+      attribute vec3 aColor; attribute vec2 aInfo;
+      uniform float uTime,uTravel,uDpr,uAspect; uniform vec2 uMouse;
+      varying vec3 c; varying float a;
+      void main(){
+        vec3 p=position;
+        #if KIND==2
+          p.x+=sin(uTime*.21+aInfo.y)*.5; p.y+=sin(uTime*.17+aInfo.y*2.)*.5;
+          p.z=mod(p.z+uTravel*.6,12.)-16.;
+          a=smoothstep(-16.,-13.,p.z)*(1.-smoothstep(-7.,-4.,p.z))*(.45+.55*pow(.5+.5*sin(uTime*1.7+aInfo.y*5.),3.));
+        #else
+          p.z=mod(p.z+uTravel,150.)-140.;
+          a=smoothstep(-140.,-110.,p.z)*(1.-smoothstep(-18.,-6.,p.z))*(.72+.28*sin(uTime*(1.+fract(aInfo.y)*2.)+aInfo.y*7.));
+        #endif
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+        #if KIND==2
+          vec2 d=(gl_Position.xy/gl_Position.w-uMouse)*vec2(uAspect,1.);      // pixels dodge the cursor
+          gl_Position.xy+=normalize(d+1e-4)*exp(-dot(d,d)*22.)*.14*gl_Position.w/vec2(uAspect,1.);
+        #endif
+        c=aColor;
+        gl_PointSize=aInfo.x*uDpr;
+      }`,
+    fragmentShader:`
+      varying vec3 c; varying float a;
+      void main(){
+        vec2 u=gl_PointCoord-.5; float m;
+        #if KIND==0
+          m=smoothstep(.5,.08,length(u));
+        #elif KIND==1
+          m=smoothstep(.16,.0,length(u)) + exp(-abs(u.x)*42.)*smoothstep(.5,0.,abs(u.y))*.6
+            + exp(-abs(u.y)*42.)*smoothstep(.5,0.,abs(u.x))*.6 + exp(-length(u)*9.)*.25;
+        #else
+          m=step(max(abs(u.x),abs(u.y)),.42);
+        #endif
+        gl_FragColor=vec4(c*m*a,1.);
+      }`
+  }));
+  points.frustumCulled=false; scene.add(points);
+}
+const n = v => Math.round(v*SETTINGS.starAmount*(phone?.5:1));
+const gauss = () => (Math.random()+Math.random()+Math.random()-1.5)/1.5;
+starLayer(n(14000), 0, 1.1, 3.2, .75, ()=>[rand(-110,110), rand(-70,70), rand(0,150)]);
+starLayer(n(1800),  0, 2.2, 5,   1.5,  ()=>[rand(-60,60), rand(-40,40), rand(0,150)]);
+starLayer(n(7000),  0, 1,   2.4, .65, ()=>{ const x=rand(-110,110); return [x, x*-.33+24+gauss()*15, rand(0,70)]; });
+starLayer(n(110),   1, 10,  30,  2.2,  ()=>[rand(-70,70), rand(-45,45), rand(20,150)]);
+starLayer(n(420),   2, 1.5, 4.5, .55,   ()=>[rand(-18,18), rand(-11,11), rand(0,12)]);
+
+const streakGeo = new THREE.PlaneGeometry(9,.08);
+const streakMat = () => new THREE.ShaderMaterial({
+  uniforms:{ uFade:{value:0} }, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  vertexShader:`varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying vec2 v; uniform float uFade; void main(){ float m=pow(v.x,3.)*(1.-abs(v.y-.5)*2.); gl_FragColor=vec4(vec3(1.8,2.2,3.)*m*uFade,1.); }`
+});
+const streaks=[0,1].map(i=>{ const m=new THREE.Mesh(streakGeo, streakMat()); m.userData={wait:1.5+i*4, life:0}; scene.add(m); return m; });
+function shootingStars(dt){
+  for(const s of streaks){
+    const d=s.userData;
+    if(d.life<=0){
+      s.visible=false;
+      if((d.wait-=dt)<0){ d.life=1; s.position.set(rand(-35,15), rand(6,22), rand(-52,-40)); s.rotation.z=rand(-.6,-.3); d.wait=rand(3,8); }
+      continue;
+    }
+    d.life-=dt*.9; s.visible=true;
+    s.translateX(dt*30);
+    s.material.uniforms.uFade.value=Math.sin(clamp(d.life)*Math.PI);
+  }
+}
+
+/* ============ 6. THRUSTER PUFFS (the real jetpack used gas jets) ============ */
+const PUFFS=500, puffPos=new Float32Array(PUFFS*3), puffLife=new Float32Array(PUFFS), puffVel=Array.from({length:PUFFS},()=>new THREE.Vector3());
+const puffGeo=new THREE.BufferGeometry();
+puffGeo.setAttribute('position', new THREE.BufferAttribute(puffPos,3));
+puffGeo.setAttribute('aLife', new THREE.BufferAttribute(puffLife,1));
+const puffs=new THREE.Points(puffGeo, new THREE.ShaderMaterial({
+  uniforms:starU, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float aLife; uniform float uDpr; varying float a;
+    void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); a=aLife;
+      gl_PointSize=(1.-aLife*.75)*260.*uDpr/-mv.z; gl_Position=projectionMatrix*mv; }`,
+  fragmentShader:`varying float a; void main(){ float m=smoothstep(.5,0.,length(gl_PointCoord-.5)); gl_FragColor=vec4(vec3(.62,.74,.95)*m*a*.6,1.); }`
+}));
+puffs.frustumCulled=false; scene.add(puffs);
+let nextPuff=0;
+function puff(from, dir){
+  const i=nextPuff++%PUFFS;
+  puffPos.set([from.x,from.y,from.z], i*3); puffLife[i]=1;
+  puffVel[i].copy(dir).multiplyScalar(rand(2,3.6)).add(new THREE.Vector3(rand(-.35,.35),rand(-.35,.35),rand(-.35,.35)));
+}
+function movePuffs(dt){
+  for(let i=0;i<PUFFS;i++){
+    if(puffLife[i]<=0) continue;
+    puffLife[i]=Math.max(0, puffLife[i]-dt*1.3);
+    puffPos[i*3]+=puffVel[i].x*dt; puffPos[i*3+1]+=puffVel[i].y*dt; puffPos[i*3+2]+=puffVel[i].z*dt;
+  }
+  puffGeo.attributes.position.needsUpdate=puffGeo.attributes.aLife.needsUpdate=true;
+}
+
+/* ============ 7. ASTRONAUT AND SHUTTLE ============ */
+const rig=new THREE.Group(), tilt=new THREE.Group(), spin=new THREE.Group();
+rig.add(tilt); tilt.add(spin); scene.add(rig); rig.visible=false;
+const shipRig=new THREE.Group(); scene.add(shipRig);
+
+// adds fine cloth wrinkles and grain to a material
+function cloth(material, strength){
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = 'varying vec3 vObj;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vObj=position;');
+    shader.fragmentShader = `varying vec3 vObj;
+      float h3(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+      float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+        return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y), f.z); }
+      ` + shader.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb*=.88+.16*n3(vObj*9.)+.06*(n3(vObj*120.)-.5);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { float hgt=(n3(vObj*vec3(16.,34.,16.))*.7+n3(vObj*110.)*.12)*${strength.toFixed(4)};
+          vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx);
+          float det=dot(sx,r1);
+          normal=normalize(abs(det)*normal - sign(det)*(dFdx(hgt)*r1+dFdy(hgt)*r2)); }`);
+  };
+  return material;
+}
+const P = o => new THREE.MeshPhysicalMaterial({ side:THREE.DoubleSide, ...o });
+const LOOK = {
+  fabric: () => cloth(P({ color:0xd6d8de, roughness:.8, sheen:.7, sheenColor:0x9fb0ff, sheenRoughness:.45 }), .009),
+  hard:   () => P({ color:0xc9ced8, roughness:.34, metalness:.15, clearcoat:.7, clearcoatRoughness:.2 }),
+  metal:  () => P({ color:0x9aa3b2, roughness:.3, metalness:1 }),
+  visor:  () => P({ color:0xffbd55, roughness:.035, metalness:1, clearcoat:1, clearcoatRoughness:.02, envMapIntensity:1.7 }),
+  rim:    () => P({ color:0xc47c45, roughness:.26, metalness:1 }),
+  brass:  () => P({ color:0xb8934a, roughness:.34, metalness:1 }),
+  lamp:   () => P({ color:0x221a10, emissive:0xffd39a, emissiveIntensity:1.5 }),
+  red:    () => cloth(P({ color:0xa81f2b, roughness:.6 }), .005),
+  decal:  map => P({ map, roughness:.65, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2 })
+};
+
+const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');
+const loader=new GLTFLoader().setDRACOLoader(draco);
+const decode = b64 => Uint8Array.from(atob(b64), c=>c.charCodeAt(0)).buffer;
+function centred(object, size){
+  const box=new THREE.Box3().setFromObject(object), dim=box.getSize(new THREE.Vector3()), mid=box.getCenter(new THREE.Vector3());
+  object.position.sub(mid);
+  const wrap=new THREE.Group(); wrap.add(object); wrap.scale.setScalar(size/Math.max(dim.x,dim.y,dim.z));
+  return wrap;
+}
+
+let model=null, born=0;
+const nozzles=[];
+if(window.MODELS){
+  loader.parse(decode(MODELS.astronaut), '', gltf => {
+    const made={};
+    gltf.scene.traverse(o=>{
+      if(!o.isMesh) return;
+      const name=o.material.name;
+      made[name] ??= (LOOK[name] || (()=>LOOK.decal(o.material.map)))();
+      o.material=made[name];
+      o.castShadow=o.receiveShadow=true;
+    });
+    model=centred(gltf.scene, 2);
+    spin.add(model);
+    // jet positions on the four corners of the backpack
+    for(const x of [-.57,.5]) for(const y of [-.5,.82]){ const p=new THREE.Object3D(); p.position.set(x,y,.2); p.userData.side=Math.sign(x); spin.add(p); nozzles.push(p); }
+    born=performance.now(); rig.visible=true;
+  }, err=>console.error(err));
+
+  if(SETTINGS.showShuttle) loader.parse(decode(MODELS.shuttle), '', gltf => {
+    const ship=centred(gltf.scene, 6);
+    ship.rotation.x=-Math.PI/2+.55;
+    shipRig.add(ship);
+    const glow=new THREE.Mesh(new THREE.SphereGeometry(.09,16,8), new THREE.MeshBasicMaterial({ color:new THREE.Color(1.6,3.2,6) }));
+    glow.position.set(-2.95,0,0); shipRig.add(glow);
+  }, err=>console.error(err));
+} else console.warn('models.js is missing: put it in the same folder as index.html');
+
+/* ============ 8. MOUSE, TOUCH, SCREEN SIZE ============ */
+const mouse=new THREE.Vector2(), smooth=new THREE.Vector2();
+let dragX=null, dragAngle=0, dragSpeed=0;
+addEventListener('pointerdown', e=>{ if(!e.target.closest('a') && scrollY<innerHeight*.6) dragX=e.clientX; });
+addEventListener('pointerup', ()=>dragX=null);
+addEventListener('pointercancel', ()=>dragX=null);
+addEventListener('pointermove', e=>{
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight*2-1));
+  starU.uMouse.value.copy(mouse);
+  if(dragX!==null){ dragSpeed+=(e.clientX-dragX)*.0022; dragX=e.clientX; }
+});
+
+let base={x:2.9,y:-.1,s:2.6};
+const shipStart = new THREE.Vector3();
+let quality=DPR;
+function resize(){
+  const w=innerWidth, h=innerHeight, aspect=w/h;
+  renderer.setPixelRatio(quality); renderer.setSize(w,h); composer.setPixelRatio(quality); composer.setSize(w,h);
+  starU.uDpr.value=quality;
+  camera.aspect=aspect; camera.updateProjectionMatrix();
+  bgU.uRes.value.set(w,h); starU.uAspect.value=aspect;
+  const halfW=3.73*aspect;                                   // half the screen width, in 3D units
+  base = w<700 ? { x:0, y:1.12, s:1.56 } : { x:Math.min(halfW*.46, 4.2), y:-.15, s:Math.min(2.55, halfW*.46) };
+  shipStart.set(w<700 ? -6 : -4, w<700 ? 12 : 10.2, -30);
+}
+addEventListener('resize', resize); resize();
+
+/* ============ 9. SCROLL "WALK THROUGH" ============ */
+const sections=[...document.querySelectorAll('section')], links=[...document.querySelectorAll('nav a')];
+function walkThrough(){
+  const h=innerHeight; let blog=0;
+  sections.forEach((s,i)=>{
+    const r=s.getBoundingClientRect();
+    const enter=clamp((h-r.top)/(h*.7)), leave=clamp(1-r.bottom/(h*.7));
+    const z=s.firstElementChild;
+    z.style.opacity=enter*(1-leave);
+    if(!calm) z.style.transform=`scale(${(.72+.28*enter)*(1+.45*leave)})`;
+    if(r.top<h/2 && r.bottom>h/2) links.forEach((a,j)=>a.classList.toggle('on', i===j));
+    if(s.id==='blog') blog=clamp(1-Math.abs(r.top+r.height/2-h/2)/h);
+  });
+  return blog;
+}
+
+const words=['build.','write.','learn.']; let w=0;
+setInterval(()=>{ document.getElementById('word').textContent=words[++w%3]; }, 1800);
+
+/* ============ 10. ANIMATION ============ */
+const pos=new THREE.Vector3(), vel=new THREE.Vector3(), target=new THREE.Vector3(), acc=new THREE.Vector3(), tmp=new THREE.Vector3(), dir=new THREE.Vector3();
+let travel=0, last=performance.now(), t=0, idle=0, started=false;
+let frames=0, since=performance.now();
+
+// if a computer or phone is struggling, lower the sharpness, then drop the shadows
+function autoQuality(now){
+  if(now-last>500){ frames=0; since=now; return; }          // tab was in the background
+  frames++;
+  if(now-since<2500) return;
+  const fps=frames*1000/(now-since); frames=0; since=now;
+  if(fps>=40) return;
+  if(quality>1){ quality=Math.max(1, quality-.375); resize(); }
+  else if(sun.castShadow) sun.castShadow=false;
+  else if(quality>.75){ quality=.75; resize(); }
+}
+
+renderer.setAnimationLoop(now=>{
+  autoQuality(now);
+  const dt=Math.min((now-last)/1000, .05); last=now; if(!calm) t+=dt;
+  smooth.lerp(mouse, 1-Math.exp(-dt*4));
+  const pages=scrollY/innerHeight;
+  travel += (pages*30-travel)*(1-Math.exp(-dt*4));
+  starU.uTravel.value = travel + t*.7;
+  starU.uTime.value = bgU.uTime.value = t;
+  bgU.uMouse.value.set(smooth.x*.5+.5, smooth.y*.5+.5);
+  bgU.uBlog.value += (walkThrough()-bgU.uBlog.value)*.08;
+  camera.position.set(smooth.x*.35, smooth.y*.22, 9);
+  shootingStars(calm?0:dt);
+
+  // astronaut floats towards the cursor on a soft spring
+  target.set(base.x+smooth.x*.55, base.y+smooth.y*.4+Math.sin(t*.7)*.14, 0);
+  if(!started){ pos.copy(target); started=true; }
+  acc.subVectors(target,pos).multiplyScalar(9).addScaledVector(vel,-4.5);
+  vel.addScaledVector(acc,dt); pos.addScaledVector(vel,dt);
+
+  const intro = calm ? 1 : clamp((now-born)/2600), arrive = 1-Math.pow(1-intro,3);   // flies in at the start
+  const away = clamp(pages);                                                       // drifts off on scroll
+  rig.position.set(pos.x + away*4 - (1-arrive)*2, pos.y + away*2 + (1-arrive)*3, -away*18 - (1-arrive)*35);
+  rig.scale.setScalar(base.s*SETTINGS.astronautSize);
+  rig.visible = !!model && away<.999;
+
+  dragSpeed*=Math.exp(-dt*5); dragAngle+=dragSpeed;
+  if(dragX===null) dragAngle+=(Math.round(dragAngle/6.2832)*6.2832-dragAngle)*(1-Math.exp(-dt*.8));
+  spin.rotation.y = Math.PI-.42 + smooth.x*.75 + dragAngle + Math.sin(t*.33)*.12 + (1-arrive)*2.6;
+  tilt.rotation.set(-smooth.y*.28 + Math.sin(t*.47)*.05, 0, .09 - vel.x*.12 + Math.sin(t*.39)*.05);
+
+  sun.position.set(rig.position.x-6, rig.position.y+6, rig.position.z+8);
+  sun.target.position.copy(rig.position);
+
+  // fire the jets when changing direction, plus a small puff now and then
+  if(rig.visible && !calm && nozzles.length){
+    rig.updateMatrixWorld(true);
+    const push=acc.length();
+    idle-=dt;
+    if(push>.9 || intro<.85 || idle<0){
+      const burst = idle<0 ? nozzles[Math.random()*4|0] : null;
+      for(const nozzle of (burst?[burst]:nozzles)){
+        nozzle.getWorldPosition(tmp);
+        if(burst || push<=.9) dir.set(nozzle.userData.side*.8, rand(-.4,.4), -.3);
+        else { dir.copy(acc).normalize().negate(); if(dir.x*nozzle.userData.side<-.3) continue; }
+        for(let k=0;k<(burst?14:2);k++) puff(tmp, dir);
+      }
+      if(idle<0) idle=rand(2,4.5);
+    }
+  }
+  movePuffs(dt);
+
+  // shuttle crossing far behind
+  const lap=((t*.35 + shipStart.x + 34) % 68) - 34;
+  shipRig.position.set(lap, shipStart.y + Math.sin(t*.2)*.4 + away*10, shipStart.z);
+  shipRig.rotation.set(Math.sin(t*.15)*.08, -.3, .09);
+
+  composer.render();
+});
+</script>
+</body>
+</html>
